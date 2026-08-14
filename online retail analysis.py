@@ -32,8 +32,7 @@ rfm["Segment"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(St
 print("\nSegment averages:\n", rfm.groupby("Segment")[FEATURES + ["Churned"]].mean().round(1))
  
 X_train, X_test, y_train, y_test = train_test_split(
-    rfm[FEATURES], rfm["Churned"], test_size=0.25, random_state=42, stratify=rfm["Churned"]
-)
+    rfm[FEATURES], rfm["Churned"], test_size=0.25, random_state=42, stratify=rfm["Churned"])
 scaler = StandardScaler().fit(X_train)
 model = LogisticRegression(max_iter=1000, class_weight="balanced").fit(scaler.transform(X_train), y_train)
 y_pred = model.predict(scaler.transform(X_test))
@@ -47,5 +46,7 @@ print(f"F1 (churn):         {f1_score(y_test, y_pred):.1%}")
 cm = confusion_matrix(y_test, y_pred)
 labels = ["Stayed", "Churned"] 
 sns.heatmap(cm, annot=True, fmt="", xticklabels=labels, yticklabels=labels, cmap="Blues")
-plt.xlabel("Predicted"); plt.ylabel("Actual"); plt.title("Churn Confusion Matrix")
+plt.xlabel("Predicted"); 
+plt.ylabel("Actual"); 
+plt.title("Churn Confusion Matrix")
 plt.show()
